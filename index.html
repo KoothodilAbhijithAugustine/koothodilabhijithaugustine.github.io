@@ -24,7 +24,6 @@
   --line: #ccd6e3;
   --mist: #eff3f8;
   --blue: #1a4c9c;
-  --violet: #6a3fa0;
   --serif: "STIX Two Text", "Times New Roman", serif;
   --sans: "Libre Franklin", "Segoe UI", Helvetica, Arial, sans-serif;
 }
@@ -61,30 +60,9 @@ h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.06; letter-spacing: 
 .button:hover { background: var(--ink); }
 .portrait { display: block; width: 288px; height: 360px; object-fit: cover; object-position: 36% 50%; background: var(--mist); }
 
-/* Energy coverage */
-.coverage { background: var(--mist); padding: 52px 0 48px; }
-.coverage-note { color: var(--muted); max-width: 40em; margin-top: 8px; }
-.chart { margin-top: 32px; font-family: var(--sans); font-size: .9375rem; }
-.row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 140px; gap: 24px; align-items: center; }
-.row b { font-weight: 600; }
-.range { color: var(--muted); font-variant-numeric: tabular-nums; }
-.track { position: relative; height: 38px; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc((100% - 1px) / 3)); }
-.bar { position: absolute; top: 10px; height: 18px; left: var(--from); width: calc(var(--to) - var(--from)); background: var(--blue); }
-.preprint .bar { background: var(--violet); }
-.both .bar { background: linear-gradient(var(--blue) 50%, var(--violet) 50%); }
-.development .bar { border: 2px solid var(--violet); background: repeating-linear-gradient(135deg, var(--violet) 0 2px, #fff 2px 6px); }
-.axis .track { height: 24px; background: none; font-size: .875rem; color: var(--muted); }
-.axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-.axis span:first-child { transform: none; }
-.axis span:last-child { transform: translateX(-100%); }
-.key { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; font-family: var(--sans); font-size: .9375rem; }
-.key a { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); }
-.swatch { position: relative; width: 26px; height: 14px; flex: none; }
-.swatch .bar { inset: 0; width: auto; height: auto; }
-
 /* Sections */
 .section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 56px; padding-top: 64px; padding-bottom: 64px; }
-.section + .section::before { content: ""; grid-column: 1 / -1; border-top: 1px solid var(--line); margin: -64px 0 64px; }
+.intro + .section::before, .section + .section::before { content: ""; grid-column: 1 / -1; border-top: 1px solid var(--line); margin: -64px 0 64px; }
 .body { min-width: 0; max-width: 47rem; }
 .body p + p { margin-top: 14px; }
 .meta { font-family: var(--sans); font-size: .9375rem; line-height: 1.55; color: var(--muted); }
@@ -118,7 +96,7 @@ h4 { margin: 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; text-
   .intro { grid-template-columns: minmax(0, 1fr) 200px; gap: 36px; padding-top: 48px; padding-bottom: 52px; }
   .portrait { width: 200px; height: 250px; }
   .section { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 48px; padding-bottom: 48px; }
-  .section + .section::before { margin: -48px 0 26px; }
+  .intro + .section::before, .section + .section::before { margin: -48px 0 26px; }
 }
 @media (max-width: 620px) {
   body { font-size: 1.0625rem; }
@@ -127,11 +105,6 @@ h4 { margin: 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; text-
   .portrait { width: 160px; height: 200px; order: -1; }
   .statement { font-size: 1.1875rem; }
   .actions { gap: 12px 17px; }
-  .row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; margin-top: 12px; }
-  .row .range { grid-row: 1; grid-column: 2; }
-  .row .track { grid-column: 1 / -1; height: 30px; }
-  .row .bar { top: 6px; }
-  .axis { margin-top: 4px; }
   .figure { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .dated > li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
@@ -185,26 +158,6 @@ h4 { margin: 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; text-
     </div>
   </div>
   <img class="portrait" src="https://raw.githubusercontent.com/KoothodilAbhijithAugustine/koothodilabhijithaugustine.github.io/main/images/20260711_131556.jpg" alt="Portrait of Koothodil Abhijith Augustine" width="288" height="360" fetchpriority="high">
-</section>
-
-<section class="coverage" aria-labelledby="coverage-title">
-  <div class="wrap">
-    <h2 id="coverage-title">The Crab from 3&nbsp;keV to 100&nbsp;GeV</h2>
-    <p class="coverage-note">The instruments behind my papers and software, by photon energy. COSI will observe the MeV band between today’s hard X-ray telescopes and Fermi/LAT.</p>
-    <ul class="chart">
-      <li class="row both"><b>NuSTAR</b><div class="track"><div class="bar" style="--from:5.3%;--to:21%"></div></div><span class="range">3–79 keV</span></li>
-      <li class="row"><b>RXTE</b><div class="track"><div class="bar" style="--from:5.3%;--to:22.2%"></div></div><span class="range">3–100 keV</span></li>
-      <li class="row"><b>Swift/BAT</b><div class="track"><div class="bar" style="--from:13.1%;--to:24.2%"></div></div><span class="range">15–150 keV</span></li>
-      <li class="row development"><b>COSI</b><div class="track"><div class="bar" style="--from:25.6%;--to:41.1%"></div></div><span class="range">0.2–5 MeV</span></li>
-      <li class="row preprint"><b>Fermi/LAT</b><div class="track"><div class="bar" style="--from:55.6%;--to:88.9%"></div></div><span class="range">0.1–100 GeV</span></li>
-      <li class="row axis" aria-hidden="true"><i></i><div class="track"><span style="left:0">1 keV</span><span style="left:33.33%">1 MeV</span><span style="left:66.67%">1 GeV</span><span style="left:100%">1 TeV</span></div></li>
-    </ul>
-    <div class="key">
-      <a href="#crab-nebula"><span class="swatch"><span class="bar"></span></span>Published: Crab Nebula</a>
-      <a class="preprint" href="#crab-pulsar"><span class="swatch"><span class="bar"></span></span>Preprint: Crab pulsar</a>
-      <a class="development" href="#cosi-tools"><span class="swatch"><span class="bar"></span></span>In development: COSI tools</a>
-    </div>
-  </div>
 </section>
 
 <section id="research" class="wrap section" aria-labelledby="research-title">
